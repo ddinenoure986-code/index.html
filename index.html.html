@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>🚑 إسعاف المحمدية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:#f4f6f8;
+text-align:center;
+direction:rtl;
+}
+
+header{
+background:#d62828;
+color:white;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+}
+
+.container{
+padding:20px;
+max-width:900px;
+margin:auto;
+}
+
+button,.btn{
+display:inline-block;
+margin:10px;
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+text-decoration:none;
+color:white;
+}
+
+.call{background:#2a9d8f;}
+.whatsapp{background:#25D366;}
+.location{background:#4361ee;}
+
+button:hover,.btn:hover{
+opacity:0.8;
+}
+
+.map{
+width:100%;
+height:350px;
+border:none;
+border-radius:10px;
+margin-top:15px;
+}
+
+form{
+background:white;
+padding:20px;
+border-radius:10px;
+margin-top:20px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input,textarea{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.images{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin-top:20px;
+}
+
+.images img{
+width:220px;
+border-radius:10px;
+box-shadow:0 0 8px rgba(0,0,0,0.2);
+}
+
+footer{
+background:#222;
+color:white;
+padding:15px;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+🚑 إسعاف المحمدية
+</header>
+
+<div class="container">
+
+<h2>اتصل فوراً في حالة الطوارئ</h2>
+
+<a class="btn call" href="tel:0705789046">
+📞 اتصال مباشر
+</a>
+
+<a class="btn whatsapp" href="https://wa.me/212705789046">
+💬 واتساب
+</a>
+
+<br>
+
+<button class="location" onclick="getLocation()">📍 إرسال موقعي</button>
+
+<p id="location"></p>
+
+<h2>خريطة مدينة المحمدية</h2>
+
+<iframe class="map"
+src="https://maps.google.com/maps?q=Mohammedia%20Morocco&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+<h2>طلب إسعاف</h2>
+
+<form onsubmit="sendRequest(event)">
+<input id="name" type="text" placeholder="الاسم" required>
+<br>
+<input id="phone" type="tel" placeholder="رقم الهاتف" required>
+<br>
+<input id="address" type="text" placeholder="العنوان" required>
+<br>
+<textarea id="case" placeholder="وصف الحالة"></textarea>
+<br>
+<button type="submit" class="call">🚑 إرسال الطلب</button>
+</form>
+
+<h2>صور سيارات الإسعاف</h2>
+
+<div class="images">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Ambulance.jpg">
+<img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Ambulance_in_Europe.jpg">
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Ambulance_vehicle.jpg">
+</div>
+
+</div>
+
+<footer>
+© إسعاف المحمدية
+</footer>
+
+<script>
+
+function getLocation(){
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(showPosition);
+}else{
+document.getElementById("location").innerHTML="المتصفح لا يدعم تحديد الموقع.";
+}
+}
+
+function showPosition(position){
+
+var lat=position.coords.latitude;
+var lon=position.coords.longitude;
+
+var link="https://maps.google.com/?q="+lat+","+lon;
+
+document.getElementById("location").innerHTML=
+'<a href="'+link+'" target="_blank">📍 اضغط هنا لفتح موقعك على الخريطة</a>';
+}
+
+function sendRequest(e){
+
+e.preventDefault();
+
+var name=document.getElementById("name").value;
+var phone=document.getElementById("phone").value;
+var address=document.getElementById("address").value;
+var cas=document.getElementById("case").value;
+
+var message=
+"🚑 طلب إسعاف%0A"+
+"الاسم: "+name+"%0A"+
+"الهاتف: "+phone+"%0A"+
+"العنوان: "+address+"%0A"+
+"الحالة: "+cas;
+
+window.open("https://wa.me/212705789046?text="+message,"_blank");
+
+}
+
+</script>
+
+</body>
+</html>
